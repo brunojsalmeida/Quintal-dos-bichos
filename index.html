@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF4D8">
+  <title>Quintal dos Bichos — Jogo de travessias</title>
+  <link id="game-icon" rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="title.css">
+  <link rel="stylesheet" href="cover.css">
+  <link rel="stylesheet" href="play.css">
+  <script defer src="icons.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="fauna-aquatica.js"></script>
+  <script defer src="ambiente.js"></script>
+  <script defer src="descobertas.js"></script>
+  <script defer src="pegadas.js"></script>
+  <script defer src="title-art.js"></script>
+  <script defer src="cover-art.js"></script>
+  <script defer src="arrastar.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main id="cover-screen" aria-labelledby="cover-heading">
+    <div class="cover-stage">
+      <canvas id="cover-art" role="img" aria-label="Cacá, a capivara do Pantanal, Lupi, o lobo-guará do Cerrado, e Tuca, a anta da Amazônia, juntos na paisagem do Quintal."></canvas>
+      <h1 id="cover-heading"><canvas class="title-paw" aria-hidden="true"></canvas><span class="cover-quintal">Quintal</span> <span class="cover-bichos"><small>dos</small> Bichos</span></h1>
+      <div class="cover-action"><button class="title-play" id="cover-start" type="button"><canvas data-icon="play" aria-hidden="true"></canvas>Iniciar</button></div>
+    </div>
+    <footer class="title-footer">
+      <img class="title-logo" src="assets/fonts/logo-Aprende Brasil Educação_branca.png" width="3849" height="2481" alt="Aprende Brasil Educação">
+    </footer>
+  </main>
+  <main id="title-screen" class="title-screen" aria-labelledby="title-heading" hidden>
+    <div class="title-stage">
+      <fieldset class="title-selection">
+        <legend class="title-instruction"><h1 id="title-heading" tabindex="-1">Escolha com quem brincar</h1></legend>
+        <div class="title-worlds">
+          <label class="title-world" data-world="pantanal">
+            <input class="title-choice" type="radio" name="title-biome" value="pantanal" aria-label="Cacá, a capivara do Pantanal" checked>
+            <span class="title-illustration" aria-hidden="true"><canvas width="200" height="124" class="title-panorama"></canvas><canvas width="200" height="124" class="title-friend"></canvas><span class="choice-mark"></span></span>
+            <span class="title-caption">
+              <canvas class="title-badge" width="32" height="32" aria-hidden="true"></canvas>
+              <span class="title-card-copy"><strong>Pantanal</strong><small>Cacá, a capivara</small></span>
+            </span>
+          </label>
+          <label class="title-world" data-world="cerrado">
+            <input class="title-choice" type="radio" name="title-biome" value="cerrado" aria-label="Lupi, o lobo-guará do Cerrado">
+            <span class="title-illustration" aria-hidden="true"><canvas width="200" height="124" class="title-panorama"></canvas><canvas width="200" height="124" class="title-friend"></canvas><span class="choice-mark"></span></span>
+            <span class="title-caption">
+              <canvas class="title-badge" width="32" height="32" aria-hidden="true"></canvas>
+              <span class="title-card-copy"><strong>Cerrado</strong><small>Lupi, o lobo-guará</small></span>
+            </span>
+          </label>
+          <label class="title-world" data-world="amazonia">
+            <input class="title-choice" type="radio" name="title-biome" value="amazonia" aria-label="Tuca, a anta da Amazônia">
+            <span class="title-illustration" aria-hidden="true"><canvas width="200" height="124" class="title-panorama"></canvas><canvas width="200" height="124" class="title-friend"></canvas><span class="choice-mark"></span></span>
+            <span class="title-caption">
+              <canvas class="title-badge" width="32" height="32" aria-hidden="true"></canvas>
+              <span class="title-card-copy"><strong>Amazônia</strong><small>Tuca, a anta</small></span>
+            </span>
+          </label>
+        </div>
+      </fieldset>
+      <button class="title-play" id="title-play" type="button"><canvas data-icon="play" aria-hidden="true"></canvas><span id="title-play-label">Jogar</span></button>
+    </div>
+  </main>
+  <main id="game-screen" class="playfield" aria-labelledby="mission-title" hidden>
+    <div id="board" data-phase="build" role="group" aria-label="Cenário da travessia" aria-describedby="landscape-description board-guide">
+      <span class="sr-only" id="landscape-description"></span>
+      <span class="sr-only" id="board-guide">Arraste as peças até os números. Pelo teclado, escolha a peça com Enter e use Tab e Enter para escolher o destino. Com o caminho pronto, ande até a beira da margem para pular.</span>
+      <canvas id="sky" aria-hidden="true"></canvas>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <canvas id="ambience" aria-hidden="true"></canvas>
+      <canvas id="bank-discovery" width="80" height="56" aria-hidden="true"></canvas>
+      <canvas id="bank-effects" width="80" height="56" aria-hidden="true"></canvas>
+      <div id="mud-trail" aria-hidden="true"></div>
+      <div id="actor" aria-hidden="true">
+        <div class="animal-facing"><canvas id="animal"></canvas></div>
+        <span id="reaction" hidden></span>
+      </div>
+      <div id="stage-goal" hidden aria-hidden="true"><canvas class="goal-food"></canvas></div>
+      <div id="slots" role="group" aria-label="Espaços do caminho"></div>
+      <template id="slot-template"><button type="button" class="slot"><span class="stone-ripple" aria-hidden="true"></span><canvas class="placed-piece" hidden aria-hidden="true"></canvas><span class="slot-num"></span><span class="slot-requirement" hidden><canvas aria-hidden="true"></canvas></span></button></template>
+    </div>
+
+    <header class="stage-hud">
+      <div class="location-chip">
+        <canvas id="biome-chip" aria-hidden="true"></canvas>
+        <div><span id="biome-name">Pantanal</span> <span id="stage-count">Fase 1 de 3</span><h1 id="mission-title" tabindex="-1">A travessia de Cacá</h1></div>
+      </div>
+      <nav class="stage-actions" aria-label="Controles da partida">
+        <button id="map-shortcut" type="button" class="button secondary" aria-label="Meu percurso" title="Meu percurso" aria-haspopup="dialog" aria-controls="map-dialog"><canvas data-icon="map" aria-hidden="true"></canvas></button>
+        <button id="sound" type="button" class="button secondary" aria-pressed="true" aria-label="Som do jogo, música e efeitos" title="Desligar música e efeitos"><canvas data-icon="sound" aria-hidden="true"></canvas><canvas data-icon="mute" aria-hidden="true"></canvas><span>Som</span></button>
+        <button id="pause" type="button" class="button secondary" aria-haspopup="dialog" aria-label="Pausa e opções"><i class="pause-icon" aria-hidden="true"></i><span>Pausa</span></button>
+      </nav>
+    </header>
+
+    <div class="stage-message"><canvas data-icon="chat" aria-hidden="true"></canvas><p id="direction" role="status" aria-live="polite" aria-atomic="true"></p></div>
+
+    <div class="stage-controls">
+      <div class="walk-pad" role="group" aria-label="Andar">
+        <button type="button" id="walk-up" aria-label="Andar para cima" aria-keyshortcuts="ArrowUp W"><i aria-hidden="true">↑</i></button>
+        <button type="button" id="walk-left" aria-label="Andar para a esquerda" aria-keyshortcuts="ArrowLeft A"><i aria-hidden="true">←</i></button>
+        <button type="button" id="walk-down" aria-label="Andar para baixo" aria-keyshortcuts="ArrowDown S"><i aria-hidden="true">↓</i></button>
+        <button type="button" id="walk-right" aria-label="Andar para a direita" aria-keyshortcuts="ArrowRight D"><i aria-hidden="true">→</i></button>
+        <small class="walk-caption">Andar</small>
+      </div>
+      <div class="build-controls">
+        <div class="hotbar-heading"><span id="tools-heading">Peças</span><button id="undo" class="undo" type="button" aria-label="Desfazer última peça"><canvas data-icon="undo" aria-hidden="true"></canvas>Desfazer</button></div>
+        <div id="toolset" role="group" aria-labelledby="tools-heading" tabindex="-1">
+          <button class="tool" data-tool="tronco" aria-pressed="false"><span class="piece-art"><canvas aria-hidden="true"></canvas></span><span class="tool-text"><strong>Tronco</strong></span></button>
+          <button class="tool" data-tool="pedra" aria-pressed="false"><span class="piece-art"><canvas aria-hidden="true"></canvas></span><span class="tool-text"><strong>Pedra</strong></span></button>
+          <button class="tool" data-tool="folhas" aria-pressed="false"><span class="piece-art"><canvas aria-hidden="true"></canvas></span><span class="tool-text"><strong>Folhagem</strong></span></button>
+        </div>
+      </div>
+      <div class="action-pad">
+        <div class="stage-progress"><span id="mode-label">Montagem</span><span id="progress-label">0 / 3 peças</span><span id="support-time" role="timer" aria-label="Tempo restante na peça" hidden></span></div>
+        <button id="jump" type="button" class="primary" aria-keyshortcuts="Space" hidden><canvas data-icon="play" aria-hidden="true"></canvas>Pular</button>
+      </div>
+    </div>
+  </main>
+
+  <audio id="biome-music" loop preload="none" hidden></audio>
+  <dialog id="food-dialog" aria-labelledby="food-heading" aria-describedby="food-copy">
+    <div class="dialog-title"><h2 id="food-heading"></h2><button class="dismiss" id="reward-close" aria-label="Voltar ao quintal">×</button></div>
+    <canvas class="reward-picture" width="56" height="40" aria-hidden="true"></canvas>
+    <p id="food-copy"></p>
+    <div class="reward-actions">
+      <button id="reward-home" type="button" class="primary">Voltar ao quintal</button>
+      <button id="again" type="button" class="button secondary">Brincar de novo</button>
+    </div>
+  </dialog>
+  <dialog id="pause-dialog" aria-labelledby="pause-heading">
+    <div class="dialog-title"><h2 id="pause-heading">Pausa</h2><button class="dismiss" data-close aria-label="Fechar a pausa">×</button></div>
+    <div class="pause-mission">
+      <p class="overline">Fase <span id="mission-number">1 de 3</span></p>
+      <p id="mission-copy"></p>
+    </div>
+    <div class="trip-controls" hidden>
+      <h3 id="trip-heading">Sua travessia</h3>
+      <p id="route-caption"></p>
+      <ol class="route-strip" aria-label="Saltos do caminho"></ol>
+      <p id="trip-hint"></p>
+    </div>
+    <div class="pause-actions">
+      <button type="button" id="resume" class="primary" data-close><canvas data-icon="play" aria-hidden="true"></canvas>Continuar</button>
+      <button type="button" id="edit-path" class="button secondary" hidden>Voltar à montagem</button>
+      <button type="button" id="map" class="button secondary"><canvas data-icon="map" aria-hidden="true"></canvas>Meu percurso</button>
+      <button type="button" id="journal" class="button secondary"><canvas data-icon="book" aria-hidden="true"></canvas>Caderneta</button>
+      <button type="button" id="help" class="button secondary"><canvas data-icon="help" aria-hidden="true"></canvas>Como brincar</button>
+      <button type="button" id="fullscreen" class="button secondary" hidden>Tela cheia</button>
+      <button type="button" id="home-button" class="button secondary"><canvas data-icon="undo" aria-hidden="true"></canvas>Voltar ao início</button>
+    </div>
+    <p id="screen-notice" role="status" hidden></p>
+  </dialog>
+
+  <dialog id="journal-dialog" aria-labelledby="journal-title">
+    <div class="dialog-title"><h2 id="journal-title">Caderneta de pegadas</h2><button class="dismiss" data-close aria-label="Fechar a caderneta">×</button></div>
+    <p><strong id="stamp-count">0 de 3</strong> pegadas</p>
+    <div class="postcards">
+      <article class="postcard" data-postcard="pantanal">
+        <span class="postcard-scene" aria-hidden="true"><canvas class="panorama"></canvas><canvas data-avatar="capivara"></canvas></span>
+        <span class="postcard-caption"><canvas class="biome-stamp" aria-hidden="true"></canvas><span class="postcard-label"><strong>Pantanal</strong><small>Cacá, a capivara</small><small class="postcard-state">A descobrir</small></span></span>
+      </article>
+      <article class="postcard" data-postcard="cerrado">
+        <span class="postcard-scene" aria-hidden="true"><canvas class="panorama"></canvas><canvas data-avatar="lobo"></canvas></span>
+        <span class="postcard-caption"><canvas class="biome-stamp" aria-hidden="true"></canvas><span class="postcard-label"><strong>Cerrado</strong><small>Lupi, o lobo-guará</small><small class="postcard-state">A descobrir</small></span></span>
+      </article>
+      <article class="postcard" data-postcard="amazonia">
+        <span class="postcard-scene" aria-hidden="true"><canvas class="panorama"></canvas><canvas data-avatar="anta"></canvas></span>
+        <span class="postcard-caption"><canvas class="biome-stamp" aria-hidden="true"></canvas><span class="postcard-label"><strong>Amazônia</strong><small>Tuca, a anta</small><small class="postcard-state">A descobrir</small></span></span>
+      </article>
+    </div>
+  </dialog>
+  <dialog id="drag-tutorial" aria-labelledby="drag-heading" aria-describedby="drag-copy">
+    <div class="dialog-title"><h2 id="drag-heading">Vamos montar o caminho?</h2><button class="dismiss" type="button" data-close aria-label="Fechar o tutorial de montagem">×</button></div>
+    <div class="drag-demo" aria-hidden="true">
+      <span class="drag-demo-box"><canvas data-drag-piece></canvas></span>
+      <span class="drag-demo-arrow"></span>
+      <span class="drag-demo-slot"><b>1</b></span>
+      <canvas class="drag-demo-moving" data-drag-piece></canvas>
+      <span class="drag-demo-from">Caixa</span><span class="drag-demo-to">Caminho</span>
+    </div>
+    <p id="drag-copy">Com o mouse ou o dedo, segure uma peça. Arraste até um número e solte!</p>
+    <p class="drag-clue">Na fase 1, qualquer peça serve. Nas próximas, siga os desenhos nos espaços.</p>
+    <details class="drag-keys"><summary>Como jogar pelo teclado</summary><p>Use Tab até uma peça e aperte Enter para pegá-la. Um espaço receberá o foco. Aperte Enter para soltar a peça ali ou use Tab para escolher outro espaço.</p></details>
+    <button id="try-drag" class="primary" type="button" data-close>Experimentar</button>
+  </dialog>
+  <dialog id="tutorial-dialog" aria-labelledby="tutorial-heading" aria-describedby="tutorial-copy tutorial-timing">
+    <div class="tutorial-scene">
+      <canvas class="tutorial-landscape" aria-hidden="true"></canvas>
+      <canvas class="demo-piece" aria-hidden="true"></canvas>
+      <canvas class="demo-animal" aria-hidden="true"></canvas>
+      <button type="button" class="dismiss" data-close aria-label="Fechar o tutorial">×</button>
+    </div>
+    <div class="tutorial-body">
+      <div class="dialog-title"><h2 id="tutorial-heading">Vamos pular?</h2></div>
+      <p id="tutorial-copy">Toque em Pular ou aperte Espaço. Olhe para as patas! Se as folhas dobrarem, o tronco balançar ou surgirem ondas ao redor da pedra, prepare o próximo pulo.</p>
+      <p id="tutorial-timing"><span data-support-times></span> Se o bicho cair, vocês voltam à fase 1.</p>
+      <button id="start-trip" type="button" class="primary"><canvas data-icon="play" aria-hidden="true"></canvas>Dar o primeiro pulo</button>
+    </div>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-heading">
+    <div class="dialog-title"><h2 id="help-heading">Como brincar</h2><button class="dismiss" data-close aria-label="Fechar a ajuda">×</button></div>
+    <ol class="help-list">
+      <li><strong>Explore as margens.</strong> Segure as setas na tela ou use as quatro setas do teclado. Também dá para andar com W, A, S e D. Sobre as peças, use as setas para os lados.</li>
+      <li><strong>Monte o caminho.</strong> Segure uma peça com o mouse ou com o dedo, arraste até um número e solte. Se o espaço tiver um desenho, use aquela peça.</li>
+      <li><strong>Hora de pular!</strong> Com o caminho montado, ande até a beira. Toque em Pular ou aperte Espaço para saltar. Ao pousar, pule de novo antes que a peça ceda. <span data-support-times></span> Se o bicho cair, você recomeça na fase 1 com ele.</li>
+      <li><strong>Siga pela margem.</strong> Depois do último salto, ande até o fim da tela à direita para entrar na fase seguinte. Na terceira fase, vá até a fruta para pegá-la.</li>
+    </ol>
+    <p class="key-help"><b>Pelo teclado</b><br>Escolha uma peça com Enter. Navegue entre os números com Tab ou Shift + Tab e confirme o destino com Enter. Esc fecha esta janela.</p>
+    <button class="button secondary" id="review-drag" type="button">Rever como arrastar</button>
+    <button class="primary" data-close>Vamos brincar</button>
+  </dialog>
+  <dialog id="map-dialog" aria-labelledby="map-heading">
+    <div class="dialog-title"><h2 id="map-heading">Meu percurso</h2><button class="dismiss" data-close aria-label="Fechar o percurso">×</button></div>
+    <figure class="biome-map">
+      <div class="map-sheet" role="img" id="map-sheet">
+        <img id="map-region" alt="">
+        <canvas id="map-trail" width="1040" height="584" aria-hidden="true"></canvas>
+        <canvas id="map-animal" aria-hidden="true"></canvas>
+      </div>
+      <figcaption><strong id="map-location"></strong><span id="map-position"></span></figcaption>
+    </figure>
+    <small class="map-source">O pontilhado mostra a aventura.</small>
+  </dialog>
+  <noscript><p>Ative o JavaScript no navegador para brincar no Quintal dos Bichos.</p></noscript>
+</body>
+</html>
