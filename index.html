@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#FFF4D8">
   <title>Quintal dos Bichos — Jogo ajuda e proteção animal</title>
   <link id="game-icon" rel="icon" href="data:,">
+  <link rel="preload" as="image" type="image/webp" href="assets/capa/entardecer.webp" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="assets/selecao/lago.webp" fetchpriority="low">
   <link rel="stylesheet" href="styles/style.css">
   <link rel="stylesheet" href="styles/title.css">
   <link rel="stylesheet" href="styles/title-mascots.css">
@@ -35,7 +37,7 @@
 <body>
   <main id="cover-screen" aria-labelledby="cover-heading">
     <div class="cover-stage">
-      <img id="cover-reference" src="assets/capa/entardecer.png" width="1672" height="941" fetchpriority="high" alt="Ao entardecer, Cacá, Lupi e Tuca estão à beira do rio. Aves cruzam o céu sobre a chapada. Aprende Brasil Educação.">
+      <img id="cover-reference" src="assets/capa/entardecer.webp" width="1672" height="941" fetchpriority="high" alt="Ao entardecer, Cacá, Lupi e Tuca estão à beira do rio. Aves cruzam o céu sobre a chapada. Aprende Brasil Educação.">
       <canvas id="cover-art" aria-hidden="true"></canvas>
       <h1 id="cover-heading"><img src="assets/capa/titulo.svg" alt="Quintal dos Bichos" fetchpriority="high"></h1>
       <button id="cover-start" type="button"><span>Iniciar</span></button>

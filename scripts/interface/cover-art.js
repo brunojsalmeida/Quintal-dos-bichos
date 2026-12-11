@@ -122,7 +122,7 @@
 
     function frame(seconds) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      // In landscape the original PNG is already visible in the img element.
+      // In landscape the painting is already visible in the img element.
       if (background) ctx.drawImage(background, 0, 0);
       if (seconds <= 0) return;
       moving.clearRect(0, 0, originalWidth, originalHeight);

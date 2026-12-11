@@ -19,7 +19,7 @@
   width: max(100%, 219.245vh);
   width: max(100%, 219.245dvh);
   aspect-ratio: 1857 / 847;
-  background: url("../assets/selecao/lago.png") center bottom / cover no-repeat;
+  background: url("../assets/selecao/lago.webp") center bottom / cover no-repeat;
 }
 @media (min-aspect-ratio: 11/6) {
   .selection-lake[data-perches] .selection-mascot::before { display: none; }

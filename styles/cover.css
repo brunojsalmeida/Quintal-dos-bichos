@@ -19,8 +19,17 @@
   height: 100%;
   isolation: isolate;
 }
+/* The painting nearly matches 16:9. Fill the last pixel without fetching both side panels. */
+@media (min-aspect-ratio: 1672/941) and (max-aspect-ratio: 89/50) {
+  .cover-stage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1672 / 941;
+    align-self: center;
+  }
+}
 /* Both wings share the painting's waterline and reveal from the centre out. */
-@media (min-aspect-ratio: 1672/941) {
+@media (min-aspect-ratio: 89/50) {
   .cover-stage::before, .cover-stage::after {
     content: "";
     position: absolute;
@@ -35,11 +44,11 @@
   }
   .cover-stage::before {
     right: calc(100% - 2px);
-    background-image: url("../assets/capa/lateral-esquerda.png");
+    background-image: url("../assets/capa/lateral-esquerda.webp");
   }
   .cover-stage::after {
     left: calc(100% - 2px);
-    background-image: url("../assets/capa/lateral-direita.png");
+    background-image: url("../assets/capa/lateral-direita.webp");
   }
 }
 #cover-reference, #cover-art {
