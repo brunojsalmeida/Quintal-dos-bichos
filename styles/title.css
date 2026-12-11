@@ -1,0 +1,183 @@
+#title-screen {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  color: #112e25;
+  background: #86aaa4;
+}
+.title-backdrop { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+.selection-lake {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100%, 219.245vh);
+  width: max(100%, 219.245dvh);
+  aspect-ratio: 1857 / 847;
+  background: url("../assets/selecao/lago.png") center bottom / cover no-repeat;
+}
+@media (min-aspect-ratio: 11/6) {
+  .selection-lake[data-perches] .selection-mascot::before { display: none; }
+}
+@media (max-aspect-ratio: 11/6) {
+  .selection-lake {
+    inset: 0; width: auto; aspect-ratio: auto; transform: none;
+    background-size: auto max(100%, 76vw);
+  }
+  .selection-lake .selection-mascot--bird { left: -1.5%; width: clamp(7rem, 17vw, 18rem); }
+  .selection-lake .selection-mascot--frog { left: auto; right: -1.5%; width: clamp(8rem, 18vw, 18.5rem); }
+}
+.title-stage {
+  width: min(84vw, 164vh, 96rem);
+  display: grid;
+  justify-items: center;
+  padding: max(.65rem, env(safe-area-inset-top)) 0 max(5.8vh, env(safe-area-inset-bottom));
+  gap: clamp(.65rem, 3vh, 2.3rem);
+}
+.title-selection { width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; }
+.title-instruction { width: 100%; padding: 0; }
+#title-heading { width: 80%; margin: 0 auto clamp(.8rem, 4.9vh, 3.4rem); line-height: 1; }
+#title-heading img { display: block; width: 100%; height: auto; }
+.title-worlds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.55%; }
+.title-world {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  aspect-ratio: 446 / 363;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  filter: drop-shadow(0 clamp(2px, .55vh, 6px) 0 #183b3c77);
+}
+.title-world::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/selecao/carta-papel.png") center / 100% 100% no-repeat;
+}
+.title-world:has(.title-choice:checked)::before { background-image: url("../assets/selecao/carta-ouro.png"); }
+.title-choice {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.title-illustration {
+  position: absolute;
+  inset: 4.3% 3.4% 28.8%;
+  overflow: hidden;
+  clip-path: polygon(0 4%, 2% 0, 98% 0, 100% 4%, 100% 96%, 98% 100%, 2% 100%, 0 96%);
+  background: #789462;
+}
+.title-choice:checked ~ .title-illustration { inset: 4.8% 4.1% 28.8%; }
+.title-panorama,.title-friend {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.choice-mark {
+  display: none;
+  position: absolute;
+  top: 3.7%; left: 3.4%;
+  width: 14.2%;
+  aspect-ratio: 65 / 64;
+  background: url("../assets/selecao/escolhido.png") center / contain no-repeat;
+}
+.title-choice:checked ~ .title-illustration .choice-mark { display: block; }
+.title-caption {
+  position: absolute;
+  left: 7%; right: 5%;
+  top: 72%; bottom: 6%;
+  display: flex;
+  gap: 5.5%;
+  align-items: center;
+}
+.title-badge { width: 14.5%; height: 80%; object-fit: contain; flex: none; }
+.title-card-copy { min-width: 0; display: grid; gap: .13em; }
+.title-caption strong { font: 750 clamp(1rem, min(2.15vw,4.45vh), 2.5rem)/1.02 var(--text); }
+.title-caption small { font: 500 clamp(.8rem, min(1.65vw,3.1vh), 1.75rem)/1.08 var(--text); }
+.title-world:has(.title-choice:focus-visible) { outline: 3px solid #fff4cd; outline-offset: 3px; box-shadow: 0 0 0 7px #163c30; }
+.title-play {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .55em;
+  position: relative;
+  width: 53%;
+  aspect-ratio: 740 / 122;
+  min-height: 44px;
+  padding: 0 9% .12em;
+  border: 0;
+  background: url("../assets/selecao/acao.png") center / 100% 100% no-repeat;
+  font: 750 clamp(1.05rem, min(2.65vw,5.15vh), 3rem)/1 var(--text);
+  white-space: nowrap;
+  color: #15392b;
+  touch-action: manipulation;
+}
+.title-play canvas { flex: none; width: .88em; height: .88em; }
+.title-play:focus-visible { outline: 3px solid #fff3c4; outline-offset: 2px; box-shadow: 0 0 0 6px #183b31; }
+@media (hover: hover) { .title-play:hover { filter: brightness(1.06); } }
+.title-play:active { transform: translateY(2px); }
+
+@media (max-aspect-ratio: 1/1) {
+  .title-stage {
+    width: min(89%, 31rem);
+    gap: clamp(.75rem, 2.4vh, 1.4rem);
+    padding: max(1.2rem, env(safe-area-inset-top)) 0 max(10vh, env(safe-area-inset-bottom));
+  }
+  #title-heading { width: min(108%, 100vw - 1rem); margin: 0 0 clamp(1rem, 3.8vh, 2rem); position: relative; left: 50%; transform: translateX(-50%); }
+  .title-worlds { grid-template-columns: 1fr; gap: clamp(.3rem, 1.1vh, .7rem); }
+  .title-world {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: 48% 1fr;
+    align-items: stretch;
+    min-height: 6rem;
+    padding: 7px 9px;
+  }
+  .title-world::before {
+    background: none;
+    border: 9px solid transparent;
+    border-image: url("../assets/selecao/carta-papel.png") 21 fill / 9px stretch;
+  }
+  .title-world:has(.title-choice:checked)::before {
+    background: none;
+    border-image-source: url("../assets/selecao/carta-ouro.png");
+  }
+  .title-illustration, .title-choice:checked ~ .title-illustration {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 403 / 230;
+    align-self: center;
+  }
+  .title-caption {
+    position: static;
+    padding: .3rem 0 .3rem .48rem;
+    align-content: center;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .15rem;
+  }
+  .title-badge { height: clamp(1.05rem, 2.5vh, 1.5rem); width: auto; justify-self: start; }
+  .title-caption strong { font-size: clamp(1.1rem, 5vw, 1.7rem); }
+  .title-caption small { font-size: clamp(.83rem, 3.75vw, 1.2rem); }
+  .title-play { width: min(100%, 24rem); font-size: clamp(1.05rem, 5.05vw, 1.55rem); padding-inline: 8%; }
+}
+@media (max-height: 440px) and (orientation: landscape) {
+  .title-stage { width: min(92vw, 181vh); padding: .35rem 0 1.4vh; gap: .3rem; }
+  #title-heading { width: 73%; margin-bottom: 2vh; }
+  .title-play { width: 48%; font-size: clamp(.95rem, 4.6vh, 1.3rem); }
+}
+@media (forced-colors: active) {
+  .title-caption, .title-play { color: ButtonText; background-color: ButtonFace; }
+  .title-world { outline: 2px solid CanvasText; }
+  .title-world:has(.title-choice:checked) { outline: 4px solid Highlight; }
+}

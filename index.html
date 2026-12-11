@@ -4,60 +4,75 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#FFF4D8">
-  <title>Quintal dos Bichos — Jogo de travessias</title>
+  <title>Quintal dos Bichos — Jogo ajuda e proteção animal</title>
   <link id="game-icon" rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="title.css">
-  <link rel="stylesheet" href="cover.css">
-  <link rel="stylesheet" href="play.css">
-  <script defer src="icons.js"></script>
-  <script defer src="art.js"></script>
-  <script defer src="fauna-aquatica.js"></script>
-  <script defer src="ambiente.js"></script>
-  <script defer src="descobertas.js"></script>
-  <script defer src="pegadas.js"></script>
-  <script defer src="title-art.js"></script>
-  <script defer src="cover-art.js"></script>
-  <script defer src="arrastar.js"></script>
-  <script defer src="game.js"></script>
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" href="styles/title.css">
+  <link rel="stylesheet" href="styles/title-mascots.css">
+  <link rel="stylesheet" href="styles/cover.css">
+  <link rel="stylesheet" href="styles/play.css">
+  <link rel="stylesheet" href="styles/ponte.css">
+  <link rel="stylesheet" href="styles/abrigo.css">
+  <script defer src="scripts/interface/icons.js"></script>
+  <script defer src="scripts/cenarios/art.js"></script>
+  <script defer src="scripts/cenarios/bichos.js"></script>
+  <script defer src="scripts/cenarios/fauna-aquatica.js"></script>
+  <script defer src="scripts/cenarios/ambiente.js"></script>
+  <script defer src="scripts/mecanicas/descobertas.js"></script>
+  <script defer src="scripts/mecanicas/pegadas.js"></script>
+  <script defer src="scripts/cenarios/ponte-cenario.js"></script>
+  <script defer src="scripts/cenarios/cenarios.js"></script>
+  <script defer src="scripts/mecanicas/ponte.js"></script>
+  <script defer src="scripts/cenarios/clima.js"></script>
+  <script defer src="scripts/mecanicas/abrigo.js"></script>
+  <script defer src="scripts/interface/title-art.js"></script>
+  <script defer src="scripts/interface/cover-animals.js"></script>
+  <script defer src="scripts/interface/cover-birds.js"></script>
+  <script defer src="scripts/interface/cover-art.js"></script>
+  <script defer src="scripts/mecanicas/arrastar.js"></script>
+  <script defer src="scripts/game.js"></script>
 </head>
 <body>
   <main id="cover-screen" aria-labelledby="cover-heading">
     <div class="cover-stage">
-      <canvas id="cover-art" role="img" aria-label="Cacá, a capivara do Pantanal, Lupi, o lobo-guará do Cerrado, e Tuca, a anta da Amazônia, juntos na paisagem do Quintal."></canvas>
-      <h1 id="cover-heading"><canvas class="title-paw" aria-hidden="true"></canvas><span class="cover-quintal">Quintal</span> <span class="cover-bichos"><small>dos</small> Bichos</span></h1>
-      <div class="cover-action"><button class="title-play" id="cover-start" type="button"><canvas data-icon="play" aria-hidden="true"></canvas>Iniciar</button></div>
+      <img id="cover-reference" src="assets/capa/entardecer.png" width="1672" height="941" fetchpriority="high" alt="Ao entardecer, Cacá, Lupi e Tuca estão à beira do rio. Aves cruzam o céu sobre a chapada. Aprende Brasil Educação.">
+      <canvas id="cover-art" aria-hidden="true"></canvas>
+      <h1 id="cover-heading"><img src="assets/capa/titulo.svg" alt="Quintal dos Bichos" fetchpriority="high"></h1>
+      <button id="cover-start" type="button"><span>Iniciar</span></button>
     </div>
-    <footer class="title-footer">
-      <img class="title-logo" src="assets/fonts/logo-Aprende Brasil Educação_branca.png" width="3849" height="2481" alt="Aprende Brasil Educação">
-    </footer>
   </main>
   <main id="title-screen" class="title-screen" aria-labelledby="title-heading" hidden>
+    <div class="title-backdrop" aria-hidden="true">
+      <div class="selection-lake" data-perches>
+        <span class="selection-mascot selection-mascot--bird"><span class="mascot-body"></span></span>
+        <span class="selection-mascot selection-mascot--frog"><span class="mascot-body"></span></span>
+      </div>
+    </div>
     <div class="title-stage">
       <fieldset class="title-selection">
-        <legend class="title-instruction"><h1 id="title-heading" tabindex="-1">Escolha com quem brincar</h1></legend>
+        <legend class="title-instruction"><h1 id="title-heading" tabindex="-1"><img src="assets/selecao/escolha.png" width="1105" height="120" alt="Escolha com quem brincar"></h1></legend>
         <div class="title-worlds">
           <label class="title-world" data-world="pantanal">
             <input class="title-choice" type="radio" name="title-biome" value="pantanal" aria-label="Cacá, a capivara do Pantanal" checked>
-            <span class="title-illustration" aria-hidden="true"><canvas width="200" height="124" class="title-panorama"></canvas><canvas width="200" height="124" class="title-friend"></canvas><span class="choice-mark"></span></span>
+            <span class="title-illustration" aria-hidden="true"><img class="title-panorama" src="assets/selecao/pantanal-fundo.png" width="403" height="230" alt=""><img class="title-friend" src="assets/selecao/pantanal-animal.png" width="403" height="230" alt=""><span class="choice-mark"></span></span>
             <span class="title-caption">
-              <canvas class="title-badge" width="32" height="32" aria-hidden="true"></canvas>
+              <img class="title-badge" src="assets/selecao/pantanal-insignia.png" alt="">
               <span class="title-card-copy"><strong>Pantanal</strong><small>Cacá, a capivara</small></span>
             </span>
           </label>
           <label class="title-world" data-world="cerrado">
             <input class="title-choice" type="radio" name="title-biome" value="cerrado" aria-label="Lupi, o lobo-guará do Cerrado">
-            <span class="title-illustration" aria-hidden="true"><canvas width="200" height="124" class="title-panorama"></canvas><canvas width="200" height="124" class="title-friend"></canvas><span class="choice-mark"></span></span>
+            <span class="title-illustration" aria-hidden="true"><img class="title-panorama" src="assets/selecao/cerrado-fundo.png" width="403" height="230" alt=""><img class="title-friend" src="assets/selecao/cerrado-animal.png" width="403" height="230" alt=""><span class="choice-mark"></span></span>
             <span class="title-caption">
-              <canvas class="title-badge" width="32" height="32" aria-hidden="true"></canvas>
+              <img class="title-badge" src="assets/selecao/cerrado-insignia.png" alt="">
               <span class="title-card-copy"><strong>Cerrado</strong><small>Lupi, o lobo-guará</small></span>
             </span>
           </label>
           <label class="title-world" data-world="amazonia">
             <input class="title-choice" type="radio" name="title-biome" value="amazonia" aria-label="Tuca, a anta da Amazônia">
-            <span class="title-illustration" aria-hidden="true"><canvas width="200" height="124" class="title-panorama"></canvas><canvas width="200" height="124" class="title-friend"></canvas><span class="choice-mark"></span></span>
+            <span class="title-illustration" aria-hidden="true"><img class="title-panorama" src="assets/selecao/amazonia-fundo.png" width="403" height="230" alt=""><img class="title-friend" src="assets/selecao/amazonia-animal.png" width="403" height="230" alt=""><span class="choice-mark"></span></span>
             <span class="title-caption">
-              <canvas class="title-badge" width="32" height="32" aria-hidden="true"></canvas>
+              <img class="title-badge" src="assets/selecao/amazonia-insignia.png" alt="">
               <span class="title-card-copy"><strong>Amazônia</strong><small>Tuca, a anta</small></span>
             </span>
           </label>
@@ -72,10 +87,14 @@
       <span class="sr-only" id="board-guide">Arraste as peças até os números. Pelo teclado, escolha a peça com Enter e use Tab e Enter para escolher o destino. Com o caminho pronto, ande até a beira da margem para pular.</span>
       <canvas id="sky" aria-hidden="true"></canvas>
       <canvas id="scene" aria-hidden="true"></canvas>
+      <img id="clearing-art" alt="">
       <canvas id="ambience" aria-hidden="true"></canvas>
+      <canvas id="clearing-weather" aria-hidden="true"></canvas>
       <canvas id="bank-discovery" width="80" height="56" aria-hidden="true"></canvas>
       <canvas id="bank-effects" width="80" height="56" aria-hidden="true"></canvas>
       <div id="mud-trail" aria-hidden="true"></div>
+      <div id="bridge-grid" role="group" aria-label="Encaixes da ponte" hidden></div>
+      <div id="shelter-grid" role="group" aria-label="Encaixes do abrigo" hidden></div>
       <div id="actor" aria-hidden="true">
         <div class="animal-facing"><canvas id="animal"></canvas></div>
         <span id="reaction" hidden></span>
@@ -87,8 +106,8 @@
 
     <header class="stage-hud">
       <div class="location-chip">
-        <canvas id="biome-chip" aria-hidden="true"></canvas>
-        <div><span id="biome-name">Pantanal</span> <span id="stage-count">Fase 1 de 3</span><h1 id="mission-title" tabindex="-1">A travessia de Cacá</h1></div>
+        <img id="biome-chip" alt="" width="68" height="68">
+        <div><span id="biome-name">Pantanal</span> <span id="stage-count">Fase 1 de 3</span><h1 id="mission-title" tabindex="-1" aria-describedby="stage-hint">A travessia de Cacá</h1></div>
       </div>
       <nav class="stage-actions" aria-label="Controles da partida">
         <button id="map-shortcut" type="button" class="button secondary" aria-label="Meu percurso" title="Meu percurso" aria-haspopup="dialog" aria-controls="map-dialog"><canvas data-icon="map" aria-hidden="true"></canvas></button>
@@ -97,7 +116,10 @@
       </nav>
     </header>
 
-    <div class="stage-message"><canvas data-icon="chat" aria-hidden="true"></canvas><p id="direction" role="status" aria-live="polite" aria-atomic="true"></p></div>
+    <div class="stage-message">
+      <canvas data-icon="chat" aria-hidden="true"></canvas>
+      <div><p id="stage-hint"></p><p id="direction" role="status" aria-live="polite" aria-atomic="true"></p></div>
+    </div>
 
     <div class="stage-controls">
       <div class="walk-pad" role="group" aria-label="Andar">
@@ -105,7 +127,6 @@
         <button type="button" id="walk-left" aria-label="Andar para a esquerda" aria-keyshortcuts="ArrowLeft A"><i aria-hidden="true">←</i></button>
         <button type="button" id="walk-down" aria-label="Andar para baixo" aria-keyshortcuts="ArrowDown S"><i aria-hidden="true">↓</i></button>
         <button type="button" id="walk-right" aria-label="Andar para a direita" aria-keyshortcuts="ArrowRight D"><i aria-hidden="true">→</i></button>
-        <small class="walk-caption">Andar</small>
       </div>
       <div class="build-controls">
         <div class="hotbar-heading"><span id="tools-heading">Peças</span><button id="undo" class="undo" type="button" aria-label="Desfazer última peça"><canvas data-icon="undo" aria-hidden="true"></canvas>Desfazer</button></div>
@@ -115,6 +136,8 @@
           <button class="tool" data-tool="folhas" aria-pressed="false"><span class="piece-art"><canvas aria-hidden="true"></canvas></span><span class="tool-text"><strong>Folhagem</strong></span></button>
         </div>
       </div>
+      <div id="bridge-tools" role="group" aria-label="Blocos da ponte" hidden></div>
+      <div id="shelter-tools" role="group" aria-label="Materiais para o abrigo" hidden></div>
       <div class="action-pad">
         <div class="stage-progress"><span id="mode-label">Montagem</span><span id="progress-label">0 / 3 peças</span><span id="support-time" role="timer" aria-label="Tempo restante na peça" hidden></span></div>
         <button id="jump" type="button" class="primary" aria-keyshortcuts="Space" hidden><canvas data-icon="play" aria-hidden="true"></canvas>Pular</button>
@@ -190,14 +213,14 @@
   </dialog>
   <dialog id="tutorial-dialog" aria-labelledby="tutorial-heading" aria-describedby="tutorial-copy tutorial-timing">
     <div class="tutorial-scene">
-      <canvas class="tutorial-landscape" aria-hidden="true"></canvas>
+      <img class="tutorial-landscape" alt="">
       <canvas class="demo-piece" aria-hidden="true"></canvas>
-      <canvas class="demo-animal" aria-hidden="true"></canvas>
+      <span class="demo-animal" aria-hidden="true"><canvas class="demo-standing"></canvas><canvas class="demo-bound"></canvas></span>
       <button type="button" class="dismiss" data-close aria-label="Fechar o tutorial">×</button>
     </div>
     <div class="tutorial-body">
       <div class="dialog-title"><h2 id="tutorial-heading">Vamos pular?</h2></div>
-      <p id="tutorial-copy">Toque em Pular ou aperte Espaço. Olhe para as patas! Se as folhas dobrarem, o tronco balançar ou surgirem ondas ao redor da pedra, prepare o próximo pulo.</p>
+      <p id="tutorial-copy">Vire o focinho com a seta ← ou →. <span class="keyboard-instruction">Aperte Espaço</span><span class="touch-instruction">Toque em Pular</span> para saltar nessa direção. Ao voltar, a peça só aguenta o tempo que sobrou.</p>
       <p id="tutorial-timing"><span data-support-times></span> Se o bicho cair, vocês voltam à fase 1.</p>
       <button id="start-trip" type="button" class="primary"><canvas data-icon="play" aria-hidden="true"></canvas>Dar o primeiro pulo</button>
     </div>
@@ -205,10 +228,12 @@
   <dialog id="help-dialog" aria-labelledby="help-heading">
     <div class="dialog-title"><h2 id="help-heading">Como brincar</h2><button class="dismiss" data-close aria-label="Fechar a ajuda">×</button></div>
     <ol class="help-list">
-      <li><strong>Explore as margens.</strong> Segure as setas na tela ou use as quatro setas do teclado. Também dá para andar com W, A, S e D. Sobre as peças, use as setas para os lados.</li>
+      <li><strong>Explore as margens.</strong> <span class="keyboard-instruction">Use as setas do teclado ou W, A, S e D para andar.</span><span class="touch-instruction">Segure as setas na tela para andar.</span> Sobre as peças, use as setas para os lados.</li>
       <li><strong>Monte o caminho.</strong> Segure uma peça com o mouse ou com o dedo, arraste até um número e solte. Se o espaço tiver um desenho, use aquela peça.</li>
-      <li><strong>Hora de pular!</strong> Com o caminho montado, ande até a beira. Toque em Pular ou aperte Espaço para saltar. Ao pousar, pule de novo antes que a peça ceda. <span data-support-times></span> Se o bicho cair, você recomeça na fase 1 com ele.</li>
-      <li><strong>Siga pela margem.</strong> Depois do último salto, ande até o fim da tela à direita para entrar na fase seguinte. Na terceira fase, vá até a fruta para pegá-la.</li>
+      <li><strong>Hora de pular!</strong> Com o caminho montado, ande até a beira. Vire o focinho para a esquerda ou a direita e <span class="keyboard-instruction">aperte Espaço.</span><span class="touch-instruction">toque em Pular ou na peça iluminada à frente do focinho.</span> O tempo de uma peça para quando você sai e continua quando você volta. <span data-support-times></span> Se o bicho cair, você recomeça na fase 1 com ele.</li>
+      <li><strong>Construa a ponte.</strong> No fim das fases 1 e 2, um precipício aparece. Encaixe as tábuas a partir da beira esquerda. Na segunda ponte, coloque os pilares de pedra onde houver uma base. Você pode arrastar os blocos ou escolher um bloco e depois um encaixe com toque, clique ou Enter.</li>
+      <li><strong>Encontre o lanche.</strong> Depois da última travessia, siga pela direita até a clareira. Ande até a fruta no centro para o bicho comer.</li>
+      <li><strong>Cuide do seu bicho.</strong> Quando o tempo mudar, monte o abrigo. Encaixe as bases, os apoios e o telhado. Depois, use as setas para levar o bicho para debaixo do teto.</li>
     </ol>
     <p class="key-help"><b>Pelo teclado</b><br>Escolha uma peça com Enter. Navegue entre os números com Tab ou Shift + Tab e confirme o destino com Enter. Esc fecha esta janela.</p>
     <button class="button secondary" id="review-drag" type="button">Rever como arrastar</button>

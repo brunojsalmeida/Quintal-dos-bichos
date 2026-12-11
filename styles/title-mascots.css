@@ -1,0 +1,102 @@
+/* Coordinates follow the 1857 × 847 selection painting. */
+.selection-mascot {
+  position: absolute;
+  bottom: 0;
+  display: block;
+  isolation: isolate;
+  pointer-events: none;
+  user-select: none;
+  image-rendering: pixelated;
+}
+.selection-mascot--bird {
+  left: 4.308%;
+  width: 13.786%;
+  aspect-ratio: 256 / 236;
+  --perch: url("../assets/selecao/poleiro-passarinho.png");
+  --perch-height: 67.373%;
+}
+.selection-mascot--frog {
+  left: 76.0366%;
+  width: 15.2935%;
+  aspect-ratio: 284 / 150;
+  --perch: url("../assets/selecao/poleiro-sapinho.png");
+  --perch-height: 72.667%;
+}
+/* The wide painting includes the rocks. Detached mascots carry their own. */
+[data-perches] .selection-mascot::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--perch-height);
+  background: var(--perch) center / 100% 100% no-repeat;
+}
+.selection-mascot::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  height: 3%;
+  background: #35283775;
+  clip-path: polygon(0 40%, 9% 40%, 9% 15%, 28% 15%, 28% 0, 70% 0, 70% 15%, 89% 15%, 89% 32%, 100% 32%, 100% 66%, 89% 66%, 89% 85%, 69% 85%, 69% 100%, 25% 100%, 25% 85%, 8% 85%, 8% 66%, 0 66%);
+}
+.selection-mascot--bird::after { left: 52%; top: 40%; width: 23%; }
+.selection-mascot--frog::after { left: 35%; top: 42%; width: 26%; }
+.selection-mascot .mascot-body {
+  display: block;
+  position: absolute;
+  top: 0;
+  z-index: 2;
+}
+.selection-mascot--bird .mascot-body {
+  left: 30.469%;
+  width: 46.484%;
+  aspect-ratio: 119 / 110;
+  background: url("../assets/selecao/passarinho.png") center / contain no-repeat;
+  transform-origin: 66% 90%;
+}
+.selection-mascot--frog .mascot-body {
+  left: 27.817%;
+  width: 36.972%;
+  aspect-ratio: 105 / 72;
+}
+.selection-mascot--frog .mascot-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../assets/selecao/sapinho.png") center / contain no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .selection-mascot--bird .mascot-body {
+    animation: selection-bird-hop 5.6s linear infinite;
+  }
+  .selection-mascot--bird::after {
+    animation: selection-hop-shadow 5.6s linear infinite;
+  }
+  .selection-mascot--frog .mascot-body::before {
+    content: "";
+    position: absolute;
+    left: 40%;
+    top: -22%;
+    width: 42%;
+    height: 52%;
+    background: url("../assets/selecao/sapinho-asas.svg") center bottom / contain no-repeat;
+    transform-origin: 48% 100%;
+    animation: selection-frog-flutter 5.8s steps(3, end) infinite;
+  }
+}
+@keyframes selection-bird-hop {
+  0%, 25%, 35%, 40%, 50%, 100% { transform: none; }
+  27%, 42% { transform: translateY(1.5%) rotate(2deg); }
+  29%, 44% { transform: translateY(-11%) rotate(-3deg); }
+  31% { transform: translateY(-15%) rotate(-2deg); }
+  46% { transform: translateY(-12%) rotate(-1deg); }
+  33%, 48% { transform: translateY(-9%); }
+}
+@keyframes selection-hop-shadow {
+  0%, 27%, 35%, 42%, 50%, 100% { transform: none; opacity: 1; }
+  31%, 46% { transform: scaleX(.72); opacity: .55; }
+}
+@keyframes selection-frog-flutter {
+  0%, 54%, 75%, 100% { opacity: 0; transform: scaleY(.06) rotate(9deg); }
+  57%, 63%, 69% { opacity: 1; transform: scaleY(1) rotate(-6deg); }
+  60%, 66%, 72% { opacity: 1; transform: scaleY(.38) rotate(12deg); }
+}

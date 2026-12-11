@@ -1,0 +1,132 @@
+#cover-screen {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #183e3c;
+}
+
+.cover-stage {
+  /* Centre through layout so all three pieces share the same pixel grid. */
+  position: relative;
+  flex: none;
+  width: calc(100vh * 1672 / 941);
+  width: calc(100dvh * 1672 / 941);
+  height: 100%;
+  isolation: isolate;
+}
+/* Both wings share the painting's waterline and reveal from the centre out. */
+@media (min-aspect-ratio: 1672/941) {
+  .cover-stage::before, .cover-stage::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    /* Underlap the centre so fractional device pixels sample painted scenery. */
+    z-index: -1;
+    width: 33.493%;
+    width: max(33.493%, calc((100vw - 100%) / 2 + 2px));
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
+  .cover-stage::before {
+    right: calc(100% - 2px);
+    background-image: url("../assets/capa/lateral-esquerda.png");
+  }
+  .cover-stage::after {
+    left: calc(100% - 2px);
+    background-image: url("../assets/capa/lateral-direita.png");
+  }
+}
+#cover-reference, #cover-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+#cover-art { image-rendering: auto; }
+#cover-reference { object-fit: cover; }
+#cover-heading {
+  position: absolute;
+  left: 50%;
+  top: 3.83%;
+  width: 33.49%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+#cover-heading img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  #cover-heading img { opacity: 0; }
+  .cover-ready #cover-heading img {
+    animation: cover-title-arrives 820ms both;
+  }
+  .cover-ready #cover-heading::before, .cover-ready #cover-heading::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 3.6%;
+    aspect-ratio: 1;
+    background: #fff8c9;
+    clip-path: polygon(40% 0, 60% 0, 60% 30%, 70% 30%, 70% 40%, 100% 40%, 100% 60%, 70% 60%, 70% 70%, 60% 70%, 60% 100%, 40% 100%, 40% 70%, 30% 70%, 30% 60%, 0 60%, 0 40%, 30% 40%, 30% 30%, 40% 30%);
+    animation: cover-title-glint 280ms steps(3, end) 740ms both;
+  }
+  .cover-ready #cover-heading::before { left: 17%; top: 9%; }
+  .cover-ready #cover-heading::after {
+    right: 2%; top: 57%; width: 2.6%;
+    animation-delay: 880ms;
+  }
+}
+@keyframes cover-title-arrives {
+  0% { opacity: 0; transform: translateY(11%); }
+  62% { opacity: 1; transform: translateY(-2%); }
+  83% { transform: translateY(1%); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes cover-title-glint {
+  0%, 100% { opacity: 0; }
+  45% { opacity: 1; }
+}
+#cover-start {
+  position: absolute;
+  left: 50%;
+  top: 77.33%;
+  width: 21.5%;
+  height: 10.1%;
+  min-height: 44px;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+#cover-start span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#cover-start:focus-visible {
+  outline: 3px solid #fff4ce;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #20382c;
+}
+@media (hover: hover) {
+  #cover-start:hover { background-color: #ffefa116; }
+}
+#cover-start:active { background-color: #774c221f; }
+
+@media (max-aspect-ratio: 1390/941) {
+  .cover-stage { width: 100%; }
+}
+@media (forced-colors: active) {
+  #cover-start { background: ButtonFace; color: ButtonText; border: 2px solid ButtonText; }
+  #cover-start span { position: static; width: auto; height: auto; clip-path: none; font: 700 1.2rem var(--text); }
+}
