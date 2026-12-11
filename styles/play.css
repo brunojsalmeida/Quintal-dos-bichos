@@ -475,6 +475,14 @@ body:has(#game-screen:not([hidden])) {
 #toolset .piece-art { width: min(3.25rem, 100%); height: 1.65rem; padding: 0; border: 0; background: transparent; }
 #toolset .piece-art canvas { object-fit: cover; object-position: center 80%; }
 #toolset .tool-text strong { font: 700 1rem/1.1 var(--text); }
+@media (pointer: coarse), (max-width: 620px), (max-height: 520px) and (orientation: landscape) {
+  #toolset .piece-art {
+    /* Keep the canvas inside the illustration row even after the sprite loads. */
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    overflow: hidden;
+  }
+  #toolset .tool { row-gap: .25rem; }
+}
 .action-pad { grid-column: 3; display: grid; justify-items: end; justify-self: end; gap: .4rem; }
 #board[data-phase="build"] ~ .stage-controls .action-pad { display: none; }
 .stage-progress { display: flex; align-items: baseline; gap: .45rem; white-space: nowrap; }
@@ -646,7 +654,7 @@ body:has(#game-screen:not([hidden])) {
   .hotbar-heading #tools-heading { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
   .hotbar-heading #undo { width: 44px; height: 44px; padding: 0; gap: 0; justify-content: center; font-size: 0; }
   .hotbar-heading #undo canvas { width: 18px; height: 18px; }
-  #toolset .tool { width: 4.2rem; min-height: 46px; gap: 0; }
+  #toolset .tool { width: 4.2rem; min-height: 46px; }
   #toolset .piece-art { height: 1.35rem; }
   #toolset .tool-text strong { font-size: .83rem; }
 }
