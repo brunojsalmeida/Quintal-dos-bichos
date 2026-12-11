@@ -8,7 +8,14 @@
     amazonia: { ext: 'webp', focus: .57, clouds: [[.452,.018,.12,.10]], sun: [.639,.132] }
   };
 
+  // Deck endpoints in pixels, just inside the ledges of each portrait painting.
+  const verticalCanyons = {
+    cerrado: { left: 306, right: 583, deck: 968 },
+    amazonia: { left: 311, right: 576, deck: 967 }
+  };
+
   function url(biome, canyon = false, vertical = false) {
+    if (canyon && vertical && verticalCanyons[biome]) return 'assets/cenarios/' + biome + '-precipicio-vertical.webp';
     if (!canyon && vertical) return 'assets/cenarios/' + biome + '-rio-vertical.webp';
     return 'assets/cenarios/' + biome + (canyon ? '-precipicio.' : '-rio.') + paintings[biome].ext;
   }
@@ -132,10 +139,39 @@
     return {x, y, width, height, shore, biome, stage, vertical};
   }
 
-  function paintCanyon(ctx, img, stage, camera, focus) {
+  function paintVerticalCanyon(ctx, img, {left, right, deck}) {
+    const {width:w, height:h} = ctx.canvas;
+    // Keep one scale and align the ledges with the bridge grid at 32% and 68%.
+    const width = (right - left) / .36;
+    const height = width * h / w;
+    const x = left - .32 * width;
+    const y = deck - .60 * height;
+    ctx.drawImage(img, x, y, width, height, 0, 0, w, h);
+    // On extra-tall screens, reflect the edges behind the controls so the
+    // canopy keeps the same proportions as the rest of the painting.
+    const above = Math.ceil(-y * h / height);
+    const below = Math.ceil((y + height - img.naturalHeight) * h / height);
+    if (above <= 0 && below <= 0) return;
+    ctx.save();
+    ctx.scale(1, -1);
+    if (above > 0) ctx.drawImage(img, x, 0, width, -y, 0, -above, w, above);
+    if (below > 0) {
+      const strip = y + height - img.naturalHeight;
+      ctx.drawImage(img, x, img.naturalHeight - strip, width, strip, 0, -h, w, below);
+    }
+    ctx.restore();
+  }
+
+  function paintCanyon(ctx, img, stage, portrait, focus) {
     const {width:w, height:h} = ctx.canvas;
     ctx.save();
     if (stage === 1) { ctx.translate(w, 0); ctx.scale(-1, 1); }
+    if (portrait) {
+      paintVerticalCanyon(ctx, img, portrait);
+      ctx.restore();
+      return;
+    }
+    const camera = clamp((w/h) / (img.naturalWidth/img.naturalHeight * .84), .26, 1);
     paintDistance(ctx, img, camera, focus);
     if (camera < 1) {
       // Blend into the full span in the distant valley, before the bridge deck.
@@ -185,7 +221,7 @@
     const images = new Map();
     let activeUrl, registration, sky, view;
     function verticalArt(biome, canyon, width, height) {
-      return !canyon && !!verticalPaintings[biome] && width < height * 1.15;
+      return width < height * 1.15 && !!(canyon ? verticalCanyons[biome] : verticalPaintings[biome]);
     }
     function preload(biome, canyon, vertical = verticalArt(biome, canyon, innerWidth, innerHeight)) {
       const src = url(biome, canyon, vertical);
@@ -211,9 +247,8 @@
       ctx.imageSmoothingEnabled = true;
       if (canyon) {
         view = null;
-        const camera = clamp((w/h) / (image.naturalWidth/image.naturalHeight * .84), .26, 1);
-        paintCanyon(ctx, image, stage, camera, paintings[biome].focus);
-        if (stage === 1) window.QuintalPonteCenario.foundations(canvas, biome, image);
+        paintCanyon(ctx, image, stage, vertical && verticalCanyons[biome], paintings[biome].focus);
+        if (stage === 1) window.QuintalPonteCenario.foundations(canvas, biome, image, vertical);
         sky = null;
       } else {
         view = riverView(image, biome, stage, vertical, w/h);

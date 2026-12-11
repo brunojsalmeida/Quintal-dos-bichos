@@ -192,7 +192,7 @@
     if (stage === 1) foundations(canvas, biome);
   }
 
-  function foundations(canvas, biome, painting) {
+  function foundations(canvas, biome, painting, vertical = false) {
       const c = canvas.getContext('2d'), stone = landforms[biome];
       const shape = (points, ink) => poly(c, points.map(([x,y]) =>
         [Math.round(canvas.width*x/100), Math.round(canvas.height*y/100)]), ink);
@@ -224,8 +224,15 @@
           // Below it the rock keeps its original grain and vertical scale.
           c.save();
           c.scale(-1,1);
-          c.drawImage(painting, (first ? .701 : .171)*iw, .652*ih, .123*iw, .304*ih, -7, .8, 14, 24.2);
-          c.drawImage(painting, (first ? .684 : .228)*iw, .581*ih, .081*iw, .060*ih, -3.81, 0, 7.62, 3.25);
+          if (vertical) {
+            // Sample solid rock below the narrower portrait ledges, away from the valley.
+            const aspect = canvas.height / canvas.width;
+            c.drawImage(painting, first ? 656 : 128, 1035, 104, Math.min(ih - 1035, 180 * aspect), -7, .8, 14, 24.2);
+            c.drawImage(painting, first ? 588 : 243, 956, 57, 24 * aspect, -3.81, 0, 7.62, 3.25);
+          } else {
+            c.drawImage(painting, (first ? .701 : .171)*iw, .652*ih, .123*iw, .304*ih, -7, .8, 14, 24.2);
+            c.drawImage(painting, (first ? .684 : .228)*iw, .581*ih, .081*iw, .060*ih, -3.81, 0, 7.62, 3.25);
+          }
           c.restore();
           const shadow = c.createLinearGradient(-4,0,4,0);
           shadow.addColorStop(0,'rgba(39,25,32,.31)');

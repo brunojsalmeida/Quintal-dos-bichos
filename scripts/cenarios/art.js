@@ -1012,10 +1012,13 @@
       draw(canvas, key, repaint) {
         const i = keys.indexOf(key);
         if (i < 0) return false;
-        if (image.naturalWidth !== width * keys.length || image.naturalHeight !== height) {
-          if (!image.complete) waiting.set(canvas, repaint);
+        // The PNG header can expose the dimensions before drawImage can paint any pixels.
+        if (!image.complete) {
+          waiting.set(canvas, repaint);
           return false;
         }
+        if (image.naturalWidth !== width * keys.length || image.naturalHeight !== height) return false;
+        waiting.delete(canvas);
         const ctx = prepare(canvas, width, height);
         ctx.drawImage(image, i * width, 0, width, height, 0, 0, width, height);
         return true;
